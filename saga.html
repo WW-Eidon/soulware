@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#05070a" />
+  <meta name="format-detection" content="telephone=no" />
+
+  <title>Saga · Pulso del Núcleo — Pulse of the Core</title>
+  <meta name="description" content="Saga épica oscura. Edición digital disponible en español e inglés. Entra sin spoilers con la muestra." />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <link rel="canonical" href="https://soulware.live/saga" />
+
+  <!-- Favicons -->
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Pulso del Núcleo" />
+  <meta property="og:title" content="Saga · Pulso del Núcleo — Pulse of the Core" />
+  <meta property="og:description" content="Saga épica oscura. Edición digital disponible en ES y EN. Entra sin spoilers con la muestra." />
+  <meta property="og:url" content="https://soulware.live/saga" />
+  <meta property="og:image" content="https://soulware.live/og/og-image.jpg" />
+  <meta property="og:image:secure_url" content="https://soulware.live/og/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Pulso del Núcleo · Núcleo Eterno" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Saga · Pulso del Núcleo — Pulse of the Core" />
+  <meta name="twitter:description" content="Saga épica oscura. Edición digital disponible en ES y EN. Entra sin spoilers con la muestra." />
+  <meta name="twitter:image" content="https://soulware.live/og/og-image.jpg" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root{
+      --bg0:#05070a;
+      --bg1:#070b12;
+
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.72);
+
+      --cyan: rgba(34,211,238,.85);
+      --radius: 20px;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: "Cinzel", ui-serif, Georgia, serif;
+      background: var(--bg0);
+      color: var(--text);
+      overflow-x:hidden;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    /* SEGURO ANTI-DOBLE-PORTADA: si algo ignora hidden, aquí muere */
+    [hidden]{ display:none !important; }
+
+    .bg{
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(1100px 800px at 50% 28%, rgba(80,120,255,.12), transparent 62%),
+        radial-gradient(900px 600px at 50% 92%, rgba(0,0,0,.55), rgba(0,0,0,.88)),
+        linear-gradient(180deg, var(--bg1), var(--bg0));
+    }
+
+    /* ===== Header (canónico) ===== */
+    header{
+      position: sticky;
+      top:0;
+      z-index: 5;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      background: rgba(0,0,0,.35);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .nav{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      min-width: 140px;
+      flex: 0 0 auto;
+    }
+    .brand img{
+      height: 28px;
+      width:auto;
+      display:block;
+      opacity:.92;
+    }
+    .brand span{
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      font-weight: 700;
+      font-size: 11px;
+      color: rgba(255,255,255,.86);
+      white-space: nowrap;
+    }
+
+    /* Links: visibles también en móvil (sin hamburguesa).
+       En pantallas pequeñas: scroll horizontal suave si no caben. */
+    .links{
+      display:flex;
+      gap:18px;
+      align-items:center;
+      justify-content:center;
+      flex: 1 1 auto;
+      min-width: 0;
+
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 2px 0;
+    }
+    .links::-webkit-scrollbar{ display:none; }
+
+    .links a{
+      color: rgba(255,255,255,.70);
+      text-decoration:none;
+      transition: color .2s ease;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .links a:hover{ color: rgba(34,211,238,.95); }
+
+    .lang{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      justify-content:flex-end;
+      min-width: 140px;
+      flex: 0 0 auto;
+    }
+    .lang button{
+      appearance:none;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(0,0,0,.25);
+      color: rgba(255,255,255,.78);
+      border-radius: 999px;
+      padding: 6px 10px;
+      cursor:pointer;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing:.10em;
+      transition: border-color .2s ease, color .2s ease, background .2s ease;
+      touch-action: manipulation;
+    }
+    .lang button.active{
+      border-color: rgba(34,211,238,.55);
+      color: rgba(255,255,255,.92);
+      background: rgba(34,211,238,.10);
+    }
+
+    /* ===== Layout ===== */
+    main{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 26px 16px 18px 16px;
+    }
+
+    .card{
+      border-radius: 28px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.28);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 28px 90px rgba(0,0,0,.50);
+    }
+
+    .hero{
+      padding: 18px 18px 16px 18px;
+    }
+    @media (min-width: 720px){
+      .hero{ padding: 26px 26px 22px 26px; }
+    }
+
+    .kicker{
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .28em;
+      font-size: 11px;
+      color: rgba(34,211,238,.72);
+      margin: 0;
+    }
+
+    h1{
+      margin: 10px 0 0 0;
+      text-transform: uppercase;
+      letter-spacing: .22em;
+      font-weight: 700;
+      font-size: clamp(22px, 3.4vw, 44px);
+      color: rgba(255,255,255,.94);
+      text-shadow:
+        0 2px 2px rgba(0,0,0,.88),
+        0 0 18px rgba(0,0,0,.72);
+    }
+
+    .lead{
+      margin: 14px 0 0 0;
+      max-width: 780px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.7;
+      color: rgba(255,255,255,.78);
+    }
+
+    .grid{
+      margin-top: 18px;
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items:start;
+    }
+    @media (min-width: 860px){
+      .grid{ grid-template-columns: 1.1fr .9fr; gap: 22px; }
+    }
+
+    .actions{
+      margin-top: 16px;
+      display:flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn{
+      appearance:none;
+      border-radius: 999px;
+      padding: 10px 16px;
+      cursor:pointer;
+      user-select:none;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease, opacity .18s ease, color .18s ease;
+      box-shadow: 0 10px 26px rgba(0,0,0,.35);
+      min-height: 40px;
+      touch-action: manipulation;
+    }
+    .btn:active{ transform: translateY(0px); }
+    .btn.primary{
+      border: 1px solid rgba(34,211,238,.55);
+      background: rgba(34,211,238,.10);
+      color: rgba(255,255,255,.92);
+    }
+    .btn.primary:hover{
+      transform: translateY(-1px);
+      background: rgba(34,211,238,.16);
+      border-color: rgba(34,211,238,.72);
+    }
+    .btn.ghost{
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(0,0,0,.20);
+      color: rgba(255,255,255,.82);
+    }
+    .btn.ghost:hover{
+      transform: translateY(-1px);
+      border-color: rgba(34,211,238,.55);
+      color: rgba(34,211,238,.95);
+      background: rgba(0,0,0,.28);
+    }
+
+    .coverWrap{
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      padding: 14px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap: 10px;
+    }
+
+    .cover{
+      width: min(360px, 92vw);
+      height:auto;
+      display:block;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 0 0 1px rgba(255,255,255,.04), 0 18px 55px rgba(0,0,0,.60);
+      background: rgba(255,255,255,.04);
+    }
+
+    .tag{
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: .26em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.75);
+      margin: 0;
+    }
+
+    .section{
+      margin-top: 16px;
+      padding: 18px;
+    }
+    @media (min-width: 720px){
+      .section{ padding: 22px 26px; }
+    }
+
+    h2{
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.92);
+    }
+
+    .p{
+      margin: 10px 0 0 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.75;
+      color: rgba(255,255,255,.78);
+      max-width: 860px;
+    }
+
+    .editionGrid{
+      margin-top: 16px;
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 860px){
+      .editionGrid{ grid-template-columns: 1.25fr .75fr; gap: 20px; }
+    }
+
+    .miniKicker{
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: rgba(34,211,238,.70);
+    }
+
+    h3{
+      margin: 10px 0 0 0;
+      font-size: 24px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.94);
+    }
+
+    .buyGrid{
+      margin-top: 14px;
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 520px){
+      .buyGrid{ grid-template-columns: 1fr 1fr; }
+    }
+
+    /* ===== Footer ===== */
+    footer.siteFooter{
+      width:100%;
+      max-width: 1100px;
+      margin: 16px auto 22px auto;
+      padding: 16px 0 0 0;
+      display:flex;
+      flex-wrap: wrap;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      color: rgba(255,255,255,.55);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-size: 12px;
+    }
+    footer.siteFooter a{
+      color: rgba(255,255,255,.60);
+      text-decoration:none;
+      transition: color .2s ease;
+    }
+    footer.siteFooter a:hover{ color: rgba(34,211,238,.95); }
+
+    .legal{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items:center;
+      justify-content:flex-end;
+    }
+
+    /* ===== Cookie Banner (canónico, igual al index) ===== */
+    .cookie-banner{
+      position: fixed;
+      inset: 0;
+      z-index: 2147483647;
+      display:flex;
+      align-items:flex-end;
+      justify-content:center;
+      background: rgba(0,0,0,.45);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      pointer-events: auto;
+    }
+
+    .cookie-box{
+      width: min(560px, 92vw);
+      margin: 16px;
+      padding: 20px 22px;
+      border-radius: 18px;
+      background: rgba(5,7,10,.92);
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: 0 30px 90px rgba(0,0,0,.75);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      pointer-events: auto;
+    }
+
+    .cookie-title{
+      margin: 0 0 8px 0;
+      font-size: 13px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.9);
+    }
+
+    .cookie-text{
+      font-size: 13px;
+      line-height: 1.55;
+      color: rgba(255,255,255,.75);
+      margin: 0 0 16px 0;
+    }
+
+    .cookie-actions{
+      display:flex;
+      gap: 10px;
+      justify-content:flex-end;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cookie-links{
+      font-size: 12px;
+      text-align:right;
+      color: rgba(255,255,255,.55);
+    }
+    .cookie-links a{
+      color: rgba(255,255,255,.65);
+      text-decoration:none;
+    }
+    .cookie-links a:hover{ color: rgba(34,211,238,.95); }
+
+    /* ===== MÓVIL: optimización sin hamburguesa ===== */
+    @media (max-width: 640px){
+      .nav{ padding: 10px 12px; gap:10px; }
+      .brand{ min-width: 0; }
+      .brand span{ display:none; } /* espacio para nav + ES/EN */
+      .links{
+        font-size: 11px;
+        letter-spacing: .12em;
+        gap: 14px;
+      }
+      .lang{ min-width: 0; gap:6px; }
+      .lang button{ padding: 6px 9px; font-size: 12px; }
+
+      main{ padding: 22px 12px 16px 12px; }
+      h1{ letter-spacing: .16em; }
+      .actions .btn{ width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      .btn{ transition:none; }
+      .links a{ transition:none; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebPage",
+    "name":"Saga · Pulso del Núcleo — Pulse of the Core",
+    "url":"https://soulware.live/saga",
+    "isPartOf":{
+      "@type":"WebSite",
+      "name":"Pulso del Núcleo",
+      "url":"https://soulware.live/"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <div class="bg" aria-hidden="true"></div>
+
+  <!-- Header (CANÓNICO) -->
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <img src="/img/imglogo-soulware.png?v=2" alt="Soulware" />
+        <span>Soulware</span>
+      </div>
+
+      <nav class="links" aria-label="Navegación">
+        <a href="/"><span data-es>Portal</span><span data-en hidden>Portal</span></a>
+        <a href="/saga"><span data-es>Saga</span><span data-en hidden>Saga</span></a>
+        <a href="/universo"><span data-es>Universo</span><span data-en hidden>Universe</span></a>
+        <a href="/read"><span data-es>Leer</span><span data-en hidden>Read</span></a>
+      </nav>
+
+      <div class="lang" aria-label="Idioma">
+        <button id="btnES" class="active" type="button">ES</button>
+        <button id="btnEN" type="button">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="card hero" aria-label="Saga">
+      <p class="kicker">
+        <span data-es>Saga</span>
+        <span data-en hidden>Saga</span>
+      </p>
+
+      <h1>
+        <span data-es>Pulso del Núcleo</span>
+        <span data-en hidden>Pulse of the Core</span>
+      </h1>
+
+      <p class="lead">
+        <span data-es>
+          Una crónica oscura y épica sobre legado, guerra y conciencia: un mundo roto por la catástrofe,
+          cuatro artefactos ancestrales, y un destino que no pide permiso.
+        </span>
+        <span data-en hidden>
+          A dark epic chronicle of legacy, war, and consciousness: a world shattered by catastrophe,
+          four ancient artifacts, and a fate that never asks permission.
+        </span>
+      </p>
+
+      <p class="lead" style="margin-top:10px;">
+        <span data-es>Entra sin spoilers con la muestra. Si te engancha, el libro completo te espera en Amazon.</span>
+        <span data-en hidden>Enter spoiler-free with the sample. If it hooks you, the full book awaits on Amazon.</span>
+      </p>
+
+      <div class="grid">
+        <div>
+          <div class="actions">
+            <a class="btn primary" href="/read">
+              <span data-es>Leer la muestra</span>
+              <span data-en hidden>Read the sample</span>
+            </a>
+
+            <a class="btn ghost" href="#ediciones">
+              <span data-es>Ver ediciones</span>
+              <span data-en hidden>View editions</span>
+            </a>
+          </div>
+
+          <section class="card section" style="margin-top:16px;">
+            <h2>
+              <span data-es>Estado</span>
+              <span data-en hidden>Status</span>
+            </h2>
+            <p class="p">
+              <span data-es>Ya disponible la edición digital en <strong>ES y EN</strong>.</span>
+              <span data-en hidden>Now available in <strong>ES and EN</strong> (digital edition).</span>
+            </p>
+          </section>
+        </div>
+
+        <!-- PORTADA ÚNICA POR IDIOMA (HERO) -->
+        <div class="coverWrap" aria-label="Portada del libro">
+          <img class="cover" src="/media/portadapulso.webp" alt="Portada · Núcleo Eterno (ES)"
+               decoding="async" loading="eager" data-es>
+          <img class="cover" src="/media/pulsecover.webp" alt="Cover · Eternal Core (EN)"
+               decoding="async" loading="eager" data-en hidden>
+          <p class="tag">
+            <span data-es>Edición ES</span>
+            <span data-en hidden>Edition EN</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDITIONS -->
+    <section id="ediciones" class="card section" style="margin-top:16px;">
+      <h2>
+        <span data-es>Ediciones</span>
+        <span data-en hidden>Editions</span>
+      </h2>
+
+      <p class="p">
+        <span data-es>
+          <strong>Libro I</strong>. En digital, disponible en español e inglés.
+          La muestra de lectura está pensada para enganchar sin desvelar el mapa completo.
+        </span>
+        <span data-en hidden>
+          <strong>Book I</strong>. Digital edition available in Spanish and English.
+          The sample is designed to hook you without revealing the full map.
+        </span>
+      </p>
+
+      <article class="card section" style="margin-top:14px;">
+        <div class="editionGrid">
+          <div>
+            <p class="miniKicker">
+              <span data-es>Libro I</span>
+              <span data-en hidden>Book I</span>
+            </p>
+
+            <h3>
+              <span data-es>Núcleo Eterno</span>
+              <span data-en hidden>Eternal Core</span>
+            </h3>
+
+            <p class="p" style="margin-top:12px;">
+              <span data-es>
+                Daegal llega herido a Fortaleza Azur con el trofeo del General Azrael… y descubre que la recompensa
+                tiene condiciones. La paz nunca fue gratis.
+              </span>
+              <span data-en hidden>
+                Daegal arrives wounded at Azur Keep with General Azrael’s trophy… and learns the reward comes
+                with conditions. Peace was never free.
+              </span>
+            </p>
+
+            <div class="buyGrid">
+              <a class="btn primary" href="https://www.amazon.es/Pulso-del-N%C3%BAcleo-Parte-Eterno-ebook/dp/B0G6LLMP8G/"
+                 target="_blank" rel="noopener">
+                <span data-es>Comprar ES (Amazon)</span>
+                <span data-en hidden>Buy ES (Amazon)</span>
+              </a>
+
+              <a class="btn ghost" href="https://www.amazon.com/dp/B0G6Y3PH6R"
+                 target="_blank" rel="noopener">
+                <span data-es>Comprar EN (Amazon)</span>
+                <span data-en hidden>Buy EN (Amazon)</span>
+              </a>
+            </div>
+
+            <div style="margin-top:12px;">
+              <a href="/read" style="font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+                 font-size:11px; letter-spacing:.26em; text-transform:uppercase; color:rgba(255,255,255,.75);
+                 text-decoration:none; border-bottom:1px solid rgba(255,255,255,.25); padding-bottom:2px;">
+                <span data-es>Leer la muestra →</span>
+                <span data-en hidden>Read the sample →</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- PORTADA ÚNICA POR IDIOMA (EDICIONES) -->
+          <div class="coverWrap">
+            <img class="cover" src="/media/portadapulso.webp" alt="Portada · Núcleo Eterno (ES)"
+                 decoding="async" loading="lazy" data-es>
+            <img class="cover" src="/media/pulsecover.webp" alt="Cover · Eternal Core (EN)"
+                 decoding="async" loading="lazy" data-en hidden>
+            <p class="tag">
+              <span data-es>Edición ES</span>
+              <span data-en hidden>Edition EN</span>
+            </p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="card section" style="margin-top:16px;">
+      <h2>
+        <span data-es>¿Listo para entrar?</span>
+        <span data-en hidden>Ready to enter?</span>
+      </h2>
+
+      <p class="p">
+        <span data-es>Lee la muestra con calma. Si te atrapa, continúa con la edición completa en Amazon.</span>
+        <span data-en hidden>Read the sample at your pace. If it hooks you, continue with the full edition on Amazon.</span>
+      </p>
+
+      <div class="actions" style="margin-top:14px;">
+        <a class="btn primary" href="/read">
+          <span data-es>Leer la muestra</span>
+          <span data-en hidden>Read the sample</span>
+        </a>
+
+        <a class="btn ghost" href="https://www.amazon.com/dp/B0G6Y3PH6R" target="_blank" rel="noopener">
+          <span data-es>Comprar EN</span>
+          <span data-en hidden>Buy EN</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="siteFooter">
+      <div>© <span id="year"></span> Soulware · Pulso del Núcleo.</div>
+      <div class="legal">
+        <a href="/aviso-legal">Aviso legal</a>
+        <a href="/privacidad">Privacidad</a>
+        <a href="/cookies">Cookies</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- COOKIE CONSENT (CANÓNICO) -->
+  <div id="cookieBanner" class="cookie-banner" hidden>
+    <div class="cookie-box" role="dialog" aria-modal="true" aria-label="Consentimiento de cookies">
+      <p class="cookie-title">Cookies</p>
+
+      <p class="cookie-text">
+        Utilizamos cookies técnicas necesarias para el funcionamiento del sitio y,
+        solo con tu consentimiento, cookies analíticas para mejorar la experiencia.
+        Puedes aceptar o rechazar.
+      </p>
+
+      <div class="cookie-actions">
+        <button class="btn ghost" type="button" data-cookie="rejected">Rechazar</button>
+        <button class="btn primary" type="button" data-cookie="accepted">Aceptar</button>
+      </div>
+
+      <p class="cookie-links">
+        <a href="/cookies">Política de cookies</a> ·
+        <a href="/privacidad">Privacidad</a>
+      </p>
+    </div>
+  </div>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+
+    // ===== Año =====
+    var yearEl = document.getElementById("year");
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+    // ===== LANG (CANÓNICO) =====
+    var LANG = "es";
+    try { LANG = (localStorage.getItem("poc_lang") === "en") ? "en" : "es"; } catch(e){}
+
+    var btnES = document.getElementById("btnES");
+    var btnEN = document.getElementById("btnEN");
+
+    function applyLang(lang){
+      LANG = (lang === "en") ? "en" : "es";
+
+      document.querySelectorAll("[data-es]").forEach(function(n){ n.hidden = (LANG !== "es"); });
+      document.querySelectorAll("[data-en]").forEach(function(n){ n.hidden = (LANG !== "en"); });
+
+      if (btnES) btnES.classList.toggle("active", LANG === "es");
+      if (btnEN) btnEN.classList.toggle("active", LANG === "en");
+
+      try { localStorage.setItem("poc_lang", LANG); } catch(e){}
+      document.documentElement.lang = LANG;
+    }
+
+    if (btnES) btnES.addEventListener("click", function(){ applyLang("es"); });
+    if (btnEN) btnEN.addEventListener("click", function(){ applyLang("en"); });
+
+    // ===== COOKIE CONSENT (CANÓNICO) =====
+    var cookieBanner = document.getElementById("cookieBanner");
+
+    function saveCookieChoice(value){
+      try { localStorage.setItem("poc_cookies", value); } catch(e){}
+    }
+    function getCookieChoice(){
+      try { return localStorage.getItem("poc_cookies"); } catch(e){ return null; }
+    }
+    function showCookies(){
+      if (!cookieBanner) return;
+      cookieBanner.hidden = false;
+      cookieBanner.style.display = "flex";
+    }
+    function hideCookies(){
+      if (!cookieBanner) return;
+      cookieBanner.hidden = true;
+      cookieBanner.style.display = "none";
+    }
+
+    var c = getCookieChoice();
+    if (c !== "accepted" && c !== "rejected") showCookies();
+    else hideCookies();
+
+    document.addEventListener("click", function(e){
+      var b = e.target.closest("[data-cookie]");
+      if (!b) return;
+
+      e.preventDefault();
+      e.stopPropagation();
+
+      saveCookieChoice(b.getAttribute("data-cookie")); // accepted / rejected
+      hideCookies();
+    }, true);
+
+    // ===== Init =====
+    applyLang(LANG);
+
+  });
+  </script>
+</body>
+</html>

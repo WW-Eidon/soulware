@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="format-detection" content="telephone=no" />
+
+  <title>Read · Pulso del Núcleo — Pulse of the Core</title>
+  <meta name="description" content="Resumen / Summary — Lee y escucha un acceso legendario al mundo de Pulso del Núcleo." />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <link rel="canonical" href="https://soulware.live/read" />
+
+  <!-- Favicons -->
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Pulso del Núcleo" />
+  <meta property="og:title" content="Read · Pulso del Núcleo — Pulse of the Core" />
+  <meta property="og:description" content="Resumen / Summary — Lee y escucha. Accede a la obra en Amazon." />
+  <meta property="og:url" content="https://soulware.live/read" />
+  <meta property="og:image" content="https://soulware.live/og/og-image.jpg" />
+  <meta property="og:image:secure_url" content="https://soulware.live/og/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Read · Pulso del Núcleo — Pulse of the Core" />
+  <meta name="twitter:description" content="Resumen / Summary — Lee y escucha. Accede a la obra en Amazon." />
+  <meta name="twitter:image" content="https://soulware.live/og/og-image.jpg" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root{
+      --bg0:#000000;
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.72);
+      --cyan: rgba(34,211,238,.85);
+      --radius: 20px;
+
+      --font-ui: "Cinzel", ui-serif, Georgia, serif;
+      --font-read: "Libre Baskerville", Baskerville, "Baskerville Old Face", "Hoefler Text", Garamond, "Times New Roman", serif;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: var(--font-ui);
+      background:#000;
+      color: var(--text);
+      overflow-x:hidden; /* FIX “móvil ancho” */
+      text-align:center;
+      -webkit-text-size-adjust:100%;
+      text-size-adjust:100%;
+    }
+
+    /* Fondo negro */
+    .bg{
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: #000;
+    }
+
+    /* ===== Header (CANÓNICO /universo) ===== */
+    header{
+      position: sticky;
+      top:0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      background: rgba(0,0,0,.35);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      overflow-x: clip; /* FIX “barra ancha” */
+    }
+
+    .nav{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      text-align:left;
+      min-width:0;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      min-width: 140px;
+      flex: 0 0 auto;
+    }
+    .brand img{
+      height: 28px;
+      width:auto;
+      display:block;
+      opacity:.92;
+    }
+    .brand span{
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      font-weight: 700;
+      font-size: 11px;
+      color: rgba(255,255,255,.86);
+      white-space: nowrap;
+    }
+
+    .links{
+      display:flex;
+      gap:18px;
+      align-items:center;
+      justify-content:center;
+      flex: 1 1 auto;
+      min-width: 0;
+
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 2px 0;
+    }
+    .links::-webkit-scrollbar{ display:none; }
+    .links a{
+      color: rgba(255,255,255,.70);
+      text-decoration:none;
+      transition: color .2s ease;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .links a:hover{ color: rgba(34,211,238,.95); }
+
+    .lang{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      justify-content:flex-end;
+      min-width: 140px;
+      flex: 0 0 auto;
+    }
+    .lang button{
+      appearance:none;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(0,0,0,.25);
+      color: rgba(255,255,255,.78);
+      border-radius: 999px;
+      padding: 6px 10px;
+      cursor:pointer;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing:.10em;
+      transition: border-color .2s ease, color .2s ease, background .2s ease;
+      touch-action: manipulation;
+    }
+    .lang button.active{
+      border-color: rgba(34,211,238,.55);
+      color: rgba(255,255,255,.92);
+      background: rgba(34,211,238,.10);
+    }
+
+    /* ===== Layout ===== */
+    main{
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 22px 16px 26px;
+      text-align:center;
+    }
+
+    h1{
+      margin: 18px 0 10px 0;
+      text-transform: uppercase;
+      letter-spacing: .22em;
+      font-weight: 700;
+      font-size: clamp(20px, 3.2vw, 34px);
+      color: rgba(255,255,255,.94);
+      text-shadow:
+        0 2px 2px rgba(0,0,0,.88),
+        0 0 18px rgba(0,0,0,.72);
+    }
+
+    p.lead{
+      margin: 10px auto 18px;
+      max-width: 720px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.75;
+      color: rgba(255,255,255,.78);
+    }
+
+    /* Card */
+    .card{
+      margin: 0 auto;
+      max-width: 820px;
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.35);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 18px 55px rgba(0,0,0,.55);
+      overflow: hidden;
+      text-align:left;
+    }
+
+    video{
+      width:100%;
+      height:auto;
+      display:block;
+      background:#000;
+    }
+
+    .cardBody{
+      padding: 16px 16px 18px;
+    }
+
+    /* ===== Botón (AZUL) ===== */
+    .pulse-btn{
+      margin-top: 12px;
+      appearance:none;
+      border: 1px solid rgba(34,211,238,.55);
+      background: rgba(34,211,238,.10);
+      color: rgba(255,255,255,.92);
+      border-radius: 999px;
+      padding: 10px 16px;
+      cursor:pointer;
+      user-select:none;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease, opacity .18s ease;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      box-shadow: 0 10px 26px rgba(0,0,0,.35);
+      text-decoration:none;
+      touch-action: manipulation;
+      width: 100%;
+      max-width: 520px;
+    }
+    .pulse-btn:hover{
+      transform: translateY(-1px);
+      background: rgba(34,211,238,.16);
+      border-color: rgba(34,211,238,.72);
+    }
+    .pulse-btn:active{ transform: translateY(0px); }
+
+    /* Reading */
+    .reading{
+      font-family: var(--font-read);
+      font-size: 1.04rem;
+      line-height: 1.85;
+      color: rgba(255,255,255,.92);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      padding: 18px 16px 8px;
+      max-width: 72ch;
+      margin: 0 auto;
+      text-align:left;
+    }
+    @media (min-width: 768px){
+      .reading{ font-size: 1.10rem; line-height: 1.95; padding: 22px 20px 10px; }
+    }
+    .reading p{ margin: 0 0 1.05rem 0; }
+    .dream{
+      margin: 22px 0 22px;
+      text-align:center;
+      font-style: italic;
+      opacity: .92;
+    }
+    .dream span{
+      display:block;
+      margin: 6px 0;
+      letter-spacing: .02em;
+    }
+
+    /* ===== Footer (CANÓNICO /universo) ===== */
+    footer.siteFooter{
+      width:100%;
+      max-width: 900px;
+      margin: 20px auto 0 auto;
+      padding: 16px 0 0 0;
+      display:flex;
+      flex-wrap: wrap;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      color: rgba(255,255,255,.55);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-size: 12px;
+      text-align:left;
+    }
+    footer.siteFooter a{
+      color: rgba(255,255,255,.60);
+      text-decoration:none;
+      transition: color .2s ease;
+    }
+    footer.siteFooter a:hover{ color: rgba(34,211,238,.95); }
+
+    .legal{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items:center;
+      justify-content:flex-end;
+    }
+
+    /* ===== MÓVIL (CANÓNICO /universo) ===== */
+    @media (max-width: 640px){
+      .nav{ padding: 10px 12px; gap:10px; }
+      .brand{ min-width: 0; }
+      .brand span{ display:none; }
+      .links{
+        font-size: 11px;
+        letter-spacing: .12em;
+        gap: 14px;
+      }
+      .lang{ min-width: 0; gap:6px; }
+      .lang button{ padding: 6px 9px; font-size: 12px; }
+
+      main{ padding: 20px 12px 22px; }
+      h1{ letter-spacing: .16em; }
+      p.lead{ font-size: 14px; }
+      .cardBody{ padding: 14px 14px 16px; }
+      .reading{ padding: 16px 14px 6px; max-width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      .pulse-btn, .links a, .lang button{ transition:none; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebPage",
+    "name":"Read · Pulso del Núcleo — Pulse of the Core",
+    "url":"https://soulware.live/read",
+    "isPartOf":{
+      "@type":"WebSite",
+      "name":"Pulso del Núcleo",
+      "url":"https://soulware.live/"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <div class="bg" aria-hidden="true"></div>
+
+  <!-- HEADER CANÓNICO -->
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <img src="/img/imglogo-soulware.png?v=2" alt="Soulware" />
+        <span>Soulware</span>
+      </div>
+
+      <nav class="links" aria-label="Navegación">
+        <a href="/"><span data-es>Portal</span><span data-en hidden>Portal</span></a>
+        <a href="/saga"><span data-es>Saga</span><span data-en hidden>Saga</span></a>
+        <a href="/universo"><span data-es>Universo</span><span data-en hidden>Universe</span></a>
+        <a href="/read"><span data-es>Leer</span><span data-en hidden>Read</span></a>
+      </nav>
+
+      <div class="lang" aria-label="Idioma">
+        <button id="btnES" class="active" type="button">ES</button>
+        <button id="btnEN" type="button">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <h1>
+      <span data-es>Lee y escucha</span>
+      <span data-en hidden>Read and listen</span>
+    </h1>
+
+    <p class="lead">
+      <span data-es>Resumen canónico. Si quieres acceder a la obra completa, entra por Amazon.</span>
+      <span data-en hidden>Canonical summary. If you want to access the full work, enter through Amazon.</span>
+    </p>
+
+    <!-- VIDEO + AUDIO (NO TOCAR EL VÍDEO) -->
+    <section class="card" aria-label="Video + Audio">
+      <video id="caveVideo" controls playsinline preload="metadata">
+        <source src="/media/caveanimation.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+
+      <div class="cardBody" style="text-align:center;">
+        <audio id="themeAudio" loop preload="auto">
+          <source src="/media/audiotheme.mp3" type="audio/mpeg" />
+        </audio>
+
+        <button id="audioBtn" class="pulse-btn" type="button">
+          <span data-es>Play / Pausa Música</span>
+          <span data-en hidden>Play / Pause Music</span>
+        </button>
+      </div>
+
+      <!-- TEXTO -->
+      <div class="reading">
+        <!-- ES -->
+        <div data-es>
+          <p>La antorcha abría camino en la cueva, arrancando sombras a la oscuridad. El metal de la armadura respondía al fuego con reflejos dorados, y cada paso resonaba pesado sobre la piedra húmeda.<br>
+          El caballero avanzaba herido, exhausto. Una saeta había atravesado su muslo; la sangre seca marcaba el cuero y el dolor le robaba el aliento. Cuarenta y cuatro libras de acero, dieciséis más de espada, y el hambre apretando como un enemigo silencioso.</p>
+
+          <p>La gruta cedió al fin ante la luz del atardecer. Fría, clara.<br>
+          El hombre salió, se despojó del almete y bebió lo poco que quedaba en su cantimplora. El rostro curtido, surcado de cicatrices, hablaba de décadas de guerra. Sus ojos, antaño azules, eran ahora grises. Viejos.</p>
+
+          <p>Vendó la herida como pudo junto a un manantial al pie del infame Monte del Ocaso. Montó su corcel blanco, Orión, con dificultad, y descendió la ladera entre pinos, viento y nieve incipiente. La noche cayó sin luna. El frío silenció el mundo.</p>
+
+          <p>Horas después, ya en tierras más templadas, el caballo galopó. La capa escarlata ondeaba tras él.<br>
+          El río Segre apareció al fin, y con él la promesa de descanso. Un solo disparo limpio entre los ojos de un cabrito bastó para sobrevivir una noche más.</p>
+
+          <p>El sueño llegó rápido.</p>
+
+          <div class="dream">
+            <span>—¡No!</span>
+            <span>—¡Noreia!</span>
+          </div>
+
+          <p>El grito no salió.</p>
+
+          <p>Fue Orión quien lo despertó.<br>
+          Un resoplido inquieto. El roce del hocico. La respiración cálida buscando la suya. El animal había sentido el temblor antes que el mundo.</p>
+
+          <p>Daegal abrió los ojos de golpe. El corazón desbocado. Las manos cerradas. El cuerpo aún cayendo.<br>
+          No recordaba nunca el final del sueño.<br>
+          Solo sabía que, otra vez, había llegado tarde.</p>
+
+          <p>Al alba retomaron el camino hacia el norte, jinete y montura como una sola sombra. El mundo mostraba aún las cicatrices del cataclismo de veinte años atrás: rocas imposibles, llanuras anegadas, restos de una guerra que nunca terminó del todo.</p>
+
+          <p><strong>Quedaban cuarenta jornadas de viaje.</strong><br>
+          Y el pasado cabalgaba con él.</p>
+        </div>
+
+        <!-- EN -->
+        <div data-en hidden>
+          <p>The torch carved a path through the cave, tearing shapes from the darkness. Fire danced across the steel of the armor, and every step rang heavy against the damp stone.<br>
+          The knight moved on, wounded and exhausted. A bolt had pierced his thigh; dried blood stained the leather, and pain stole his breath. Forty-four pounds of steel, sixteen more of blade, and hunger pressing like a silent enemy.</p>
+
+          <p>At last, the cavern yielded to the cold, clear light of dusk.<br>
+          He emerged, removed his helm, and drank the last of his water. A weathered face, etched with scars, spoke of decades of war. His eyes, once blue, were now grey. Old.</p>
+
+          <p>He bound the wound as best he could beside a spring at the foot of the infamous Mount of Dusk. With effort, he mounted his white horse, Orion, and descended the slope through pines, wind, and the first falling snow. Night came without a moon. The cold stilled the world.</p>
+
+          <p>Hours later, in milder lands, the horse broke into a gallop. The scarlet cloak streamed behind them.<br>
+          At last, the Segre River appeared, and with it the promise of rest. A single, clean shot between the eyes of a young goat was enough to survive one more night.</p>
+
+          <p>Sleep came swiftly.</p>
+
+          <div class="dream">
+            <span>“No!”</span>
+            <span>“Noreia!”</span>
+          </div>
+
+          <p>The cry never left his lips.</p>
+
+          <p>It was Orion who woke him.<br>
+          An uneasy snort. The brush of a muzzle. Warm breath seeking his own. The animal had felt the tremor before the world did.</p>
+
+          <p>Daegal’s eyes flew open. Heart racing. Hands clenched. His body still falling.<br>
+          He never remembered the end of the dream.<br>
+          He only knew that, once again, he had arrived too late.</p>
+
+          <p>At dawn, rider and mount turned north, moving as a single shadow. The land still bore the scars of the cataclysm twenty years past: impossible stone formations, flooded plains, the remnants of a war that had never truly ended.</p>
+
+          <p><strong>Forty days of travel remained.</strong><br>
+          And the past rode with him.</p>
+        </div>
+
+        <!-- CTA AMAZON -->
+        <div style="text-align:center; margin: 22px 0 6px;">
+          <a class="pulse-btn" target="_blank" rel="noopener"
+             href="https://www.amazon.es/Pulso-del-N%C3%BAcleo-Parte-Eterno-ebook/dp/B0G6LLMP8G/">
+            <span data-es>Pulsa si quieres acceder a la obra</span>
+            <span data-en hidden>Pulse if you want to access</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER CANÓNICO -->
+    <footer class="siteFooter">
+      <div>© <span id="year"></span> Soulware · Pulso del Núcleo.</div>
+      <div class="legal">
+        <a href="/aviso-legal">Aviso legal</a>
+        <a href="/privacidad">Privacidad</a>
+        <a href="/cookies">Cookies</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+
+    // Año
+    var yearEl = document.getElementById("year");
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+    // ===== LANG (CANÓNICO) =====
+    var LANG = "es";
+    try { LANG = (localStorage.getItem("poc_lang") === "en") ? "en" : "es"; } catch(e){}
+
+    var btnES = document.getElementById("btnES");
+    var btnEN = document.getElementById("btnEN");
+
+    function applyLang(lang){
+      LANG = (lang === "en") ? "en" : "es";
+
+      document.querySelectorAll("[data-es]").forEach(function(n){ n.hidden = (LANG !== "es"); });
+      document.querySelectorAll("[data-en]").forEach(function(n){ n.hidden = (LANG !== "en"); });
+
+      if (btnES) btnES.classList.toggle("active", LANG === "es");
+      if (btnEN) btnEN.classList.toggle("active", LANG === "en");
+
+      try { localStorage.setItem("poc_lang", LANG); } catch(e){}
+      document.documentElement.lang = LANG;
+    }
+
+    if (btnES) btnES.addEventListener("click", function(){ applyLang("es"); });
+    if (btnEN) btnEN.addEventListener("click", function(){ applyLang("en"); });
+
+    applyLang(LANG);
+
+    // ===== Audio (Play/Pause) =====
+    var audio = document.getElementById("themeAudio");
+    var audioBtn = document.getElementById("audioBtn");
+
+    if (audioBtn && audio){
+      audioBtn.addEventListener("click", function(){
+        try{
+          if (audio.paused) { audio.play().catch(function(){}); }
+          else { audio.pause(); }
+        }catch(e){}
+      });
+    }
+
+    // (Opcional) bajar volumen del vídeo cuando suena música
+    var vid = document.getElementById("caveVideo");
+    if (vid && audio){
+      try{ vid.volume = 1.0; }catch(e){}
+      audio.addEventListener("play", function(){ try{ vid.volume = 0.6; }catch(e){} });
+      audio.addEventListener("pause", function(){ try{ vid.volume = 1.0; }catch(e){} });
+    }
+
+  });
+  </script>
+</body>
+</html>

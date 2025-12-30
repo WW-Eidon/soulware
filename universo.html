@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="format-detection" content="telephone=no" />
+
+  <title>Universo · Pulso del Núcleo — Pulse of the Core</title>
+  <meta name="description" content="Un mundo marcado por el Núcleo: personajes, reinos y artefactos unidos por un mismo pulso. Explora sin spoilers." />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <link rel="canonical" href="https://soulware.live/universo" />
+
+  <!-- Favicons -->
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Pulso del Núcleo" />
+  <meta property="og:title" content="Universo · Pulso del Núcleo — Pulse of the Core" />
+  <meta property="og:description" content="Personajes, reinos y artefactos unidos por un mismo pulso. Explora el universo sin spoilers." />
+  <meta property="og:url" content="https://soulware.live/universo" />
+  <meta property="og:image" content="https://soulware.live/og/og-image.jpg" />
+  <meta property="og:image:secure_url" content="https://soulware.live/og/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Pulso del Núcleo · Universo" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Universo · Pulso del Núcleo — Pulse of the Core" />
+  <meta name="twitter:description" content="Personajes, reinos y artefactos unidos por un mismo pulso. Explora el universo sin spoilers." />
+  <meta name="twitter:image" content="https://soulware.live/og/og-image.jpg" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root{
+      --bg0:#000000;
+      --bg1:#000000;
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.72);
+      --cyan: rgba(34,211,238,.85);
+      --radius: 20px;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+
+    body{
+      margin:0;
+      font-family: "Cinzel", ui-serif, Georgia, serif;
+      background: #000;
+      color: var(--text);
+      overflow-x:hidden;
+      text-align: center;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    /* Fondo completamente negro (sin gradientes) */
+    .bg{
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: #000;
+    }
+
+    /* ===== Header (CANÓNICO index) ===== */
+    header{
+      position: sticky;
+      top:0;
+      z-index: 5;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      background: rgba(0,0,0,.35);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .nav{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      text-align: left;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      min-width: 140px;
+      flex: 0 0 auto;
+    }
+    .brand img{
+      height: 28px;
+      width:auto;
+      display:block;
+      opacity:.92;
+    }
+    .brand span{
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      font-weight: 700;
+      font-size: 11px;
+      color: rgba(255,255,255,.86);
+      white-space: nowrap;
+    }
+
+    /* Links visibles también en móvil (sin hamburguesa) */
+    .links{
+      display:flex;
+      gap:18px;
+      align-items:center;
+      justify-content:center;
+      flex: 1 1 auto;
+      min-width: 0;
+
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 2px 0;
+    }
+    .links::-webkit-scrollbar{ display:none; }
+
+    .links a{
+      color: rgba(255,255,255,.70);
+      text-decoration:none;
+      transition: color .2s ease;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .links a:hover{ color: rgba(34,211,238,.95); }
+
+    .lang{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      justify-content:flex-end;
+      min-width: 140px;
+      flex: 0 0 auto;
+    }
+    .lang button{
+      appearance:none;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(0,0,0,.25);
+      color: rgba(255,255,255,.78);
+      border-radius: 999px;
+      padding: 6px 10px;
+      cursor:pointer;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing:.10em;
+      transition: border-color .2s ease, color .2s ease, background .2s ease;
+      touch-action: manipulation;
+    }
+    .lang button.active{
+      border-color: rgba(34,211,238,.55);
+      color: rgba(255,255,255,.92);
+      background: rgba(34,211,238,.10);
+    }
+
+    /* ===== Layout ===== */
+    main{
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 22px 16px 38px;
+    }
+
+    h1{
+      margin: 18px 0 10px 0;
+      text-transform: uppercase;
+      letter-spacing: .22em;
+      font-weight: 700;
+      font-size: clamp(20px, 3.2vw, 34px);
+      color: rgba(255,255,255,.94);
+      text-shadow:
+        0 2px 2px rgba(0,0,0,.88),
+        0 0 18px rgba(0,0,0,.72);
+    }
+
+    h2{
+      margin: 26px 0 10px 0;
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      font-weight: 700;
+      font-size: 18px;
+      color: rgba(255,255,255,.92);
+    }
+
+    h3{
+      margin: 12px 0 6px 0;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-size: 18px;
+      color: rgba(255,255,255,.94);
+    }
+
+    p{
+      margin: 10px auto;
+      max-width: 720px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.75;
+      color: rgba(255,255,255,.78);
+    }
+
+    .character{
+      margin: 0 auto 42px auto;
+      max-width: 820px;
+    }
+
+    .character img{
+      max-width: 100%;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: #000;
+      box-shadow: 0 18px 55px rgba(0,0,0,.55);
+      display:block;
+      margin: 0 auto;
+    }
+
+    .character-tagline{
+      font-style: italic;
+      opacity: 0.85;
+      margin-top: 0;
+    }
+
+    /* ===== Botones (AZULES como el audio) ===== */
+    .pulse-btn{
+      margin-top: 12px;
+      appearance:none;
+      border: 1px solid rgba(34,211,238,.55);
+      background: rgba(34,211,238,.10);
+      color: rgba(255,255,255,.92);
+      border-radius: 999px;
+      padding: 10px 16px;
+      cursor:pointer;
+      user-select:none;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease, opacity .18s ease;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      box-shadow: 0 10px 26px rgba(0,0,0,.35);
+      text-decoration:none;
+      touch-action: manipulation;
+    }
+    .pulse-btn:hover{
+      transform: translateY(-1px);
+      background: rgba(34,211,238,.16);
+      border-color: rgba(34,211,238,.72);
+    }
+    .pulse-btn:active{ transform: translateY(0px); }
+    .pulse-btn.paused{ opacity:.7; }
+
+    .pulse-btn .icon{
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    /* ===== Footer consistente ===== */
+    footer.siteFooter{
+      width:100%;
+      max-width: 900px;
+      margin: 12px auto 0 auto;
+      padding: 16px 0 0 0;
+      display:flex;
+      flex-wrap: wrap;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      color: rgba(255,255,255,.55);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-size: 12px;
+      text-align:left;
+    }
+    footer.siteFooter a{
+      color: rgba(255,255,255,.60);
+      text-decoration:none;
+      transition: color .2s ease;
+    }
+    footer.siteFooter a:hover{ color: rgba(34,211,238,.95); }
+
+    .legal{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items:center;
+      justify-content:flex-end;
+    }
+
+    /* ===== MÓVIL (sin hamburguesa) ===== */
+    @media (max-width: 640px){
+      .nav{ padding: 10px 12px; gap:10px; }
+      .brand{ min-width: 0; }
+      .brand span{ display:none; }
+      .links{
+        font-size: 11px;
+        letter-spacing: .12em;
+        gap: 14px;
+      }
+      .lang{ min-width: 0; gap:6px; }
+      .lang button{ padding: 6px 9px; font-size: 12px; }
+
+      main{ padding: 20px 12px 32px; }
+      h1{ letter-spacing: .16em; }
+      p{ font-size: 14px; }
+
+      /* Botones cómodos en móvil */
+      .pulse-btn{
+        width: 100%;
+        max-width: 520px;
+        padding: 12px 16px;
+      }
+      .character{ margin-bottom: 34px; }
+      .character img{ border-radius: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      .pulse-btn{ transition:none; }
+      .links a{ transition:none; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebPage",
+    "name":"Universo · Pulso del Núcleo — Pulse of the Core",
+    "url":"https://soulware.live/universo",
+    "isPartOf":{
+      "@type":"WebSite",
+      "name":"Pulso del Núcleo",
+      "url":"https://soulware.live/"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <div class="bg" aria-hidden="true"></div>
+
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <img src="/img/imglogo-soulware.png?v=2" alt="Soulware" />
+        <span>Soulware</span>
+      </div>
+
+      <nav class="links" aria-label="Navegación">
+        <a href="/"><span data-es>Portal</span><span data-en hidden>Portal</span></a>
+        <a href="/saga"><span data-es>Saga</span><span data-en hidden>Saga</span></a>
+        <a href="/universo"><span data-es>Universo</span><span data-en hidden>Universe</span></a>
+        <a href="/read"><span data-es>Leer</span><span data-en hidden>Read</span></a>
+      </nav>
+
+      <div class="lang" aria-label="Idioma">
+        <button id="btnES" class="active" type="button">ES</button>
+        <button id="btnEN" type="button">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <h1>
+      <span data-es>UN MUNDO MARCADO POR EL NÚCLEO</span>
+      <span data-en hidden>A WORLD SHAPED BY THE CORE</span>
+    </h1>
+
+    <p>
+      <span data-es>Personajes, reinos y artefactos unidos por un mismo pulso.</span>
+      <span data-en hidden>Characters, kingdoms and artefacts united by a single pulse.</span>
+    </p>
+
+    <!-- ✅ Botón mapa: azul EXACTO como los de audio -->
+    <p style="margin-top:14px;">
+      <a href="https://soulware.live/map" target="_blank" rel="noopener" class="pulse-btn">
+        <span class="icon">↗</span>
+        <span data-es>Mapa Tierra Médula</span>
+        <span data-en hidden>Core Land Map</span>
+      </a>
+    </p>
+
+    <h2>
+      <span data-es>Personajes</span>
+      <span data-en hidden>Characters</span>
+    </h2>
+
+    <!-- DAEGAL -->
+    <section class="character" aria-label="Daegal">
+      <img src="/img/daegal-universe-2k.webp" alt="Daegal" loading="lazy" decoding="async" />
+      <h3>Daegal</h3>
+      <p class="character-tagline">
+        <span data-es>El guerrero que sobrevivió a la caída.</span>
+        <span data-en hidden>The warrior who survived the fall.</span>
+      </p>
+      <p>
+        <span data-es>
+          Capitán atlante marcado por la guerra y la culpa.
+          Su presencia pesa como una armadura antigua.
+        </span>
+        <span data-en hidden>
+          An Atlantean captain scarred by war and guilt.
+          His presence weighs like ancient armor.
+        </span>
+      </p>
+
+      <button class="pulse-btn pulse-audio-btn" data-theme="daegal" type="button" aria-label="Tema de Daegal">
+        <span class="icon">▶</span>
+        <span data-es>Pulsa el Tema de Daegal</span>
+        <span data-en hidden>Pulse Daegal's Theme</span>
+      </button>
+    </section>
+
+    <!-- ELOISA (CANÓNICO, MISMO FORMATO) -->
+    <section class="character" aria-label="Eloisa">
+      <img src="/img/eloisa-universe.webp" alt="Eloisa" loading="lazy" decoding="async" />
+      <h3>Eloisa</h3>
+      <p class="character-tagline">
+        <span data-es>La que sostiene el pulso cuando todo tiembla.</span>
+        <span data-en hidden>She who holds the pulse when everything trembles.</span>
+      </p>
+      <p>
+        <span data-es>
+          Su paso no hace ruido, pero deja el aire distinto.
+          Hay quienes la buscan sin saberlo: cuando el miedo aprieta y el cuerpo cede,
+          algo en ella recuerda el camino de vuelta.
+        </span>
+        <span data-en hidden>
+          Her steps make no sound, yet the air changes around her.
+          People search for her without knowing it: when fear tightens and the body yields,
+          something in her remembers the way back.
+        </span>
+      </p>
+
+      <button class="pulse-btn pulse-audio-btn" data-theme="eloisa" type="button" aria-label="Tema de Eloisa">
+        <span class="icon">▶</span>
+        <span data-es>Pulsa el Tema de Eloisa</span>
+        <span data-en hidden>Pulse Eloisa's Theme</span>
+      </button>
+    </section>
+
+    <!-- KILIAN -->
+    <section class="character" aria-label="Kilian">
+      <img src="/img/kilian-universe-2k.webp" alt="Kilian" loading="lazy" decoding="async" />
+      <h3>Kilian</h3>
+      <p class="character-tagline">
+        <span data-es>El escorpión de Kantur.</span>
+        <span data-en hidden>The Scorpion of Kantur.</span>
+      </p>
+      <p>
+        <span data-es>Guerrero y explorador aktaio, nacido para los combates imposibles.</span>
+        <span data-en hidden>Aktaian warrior and explorer, born for impossible battles.</span>
+      </p>
+
+      <button class="pulse-btn pulse-audio-btn" data-theme="kilian" type="button" aria-label="Tema de Kilian">
+        <span class="icon">▶</span>
+        <span data-es>Pulsa el Tema de Kilian</span>
+        <span data-en hidden>Pulse Kilian's Theme</span>
+      </button>
+    </section>
+
+    <h2>
+      <span data-es>Esencia del universo</span>
+      <span data-en hidden>Pulse of the Core Universe</span>
+    </h2>
+
+    <p>
+      <span data-es>Un mundo donde las cicatrices de la Atlántida siguen abiertas.</span>
+      <span data-en hidden>A world where Atlantis’ scars remain open.</span>
+    </p>
+
+    <footer class="siteFooter">
+      <div>© <span id="year"></span> Soulware · Pulso del Núcleo.</div>
+      <div class="legal">
+        <a href="/aviso-legal">Aviso legal</a>
+        <a href="/privacidad">Privacidad</a>
+        <a href="/cookies">Cookies</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- AUDIO -->
+  <audio id="audio-daegal" src="/audio/daegal.mp3" preload="none"></audio>
+  <audio id="audio-eloisa" src="/audio/eloisa.mp3" preload="none"></audio>
+  <audio id="audio-kilian" src="/audio/kilian.mp3" preload="none"></audio>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+
+    // ===== Año =====
+    var yearEl = document.getElementById("year");
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+    // ===== LANG (CANÓNICO) =====
+    var LANG = "es";
+    try { LANG = (localStorage.getItem("poc_lang") === "en") ? "en" : "es"; } catch(e){}
+
+    var btnES = document.getElementById("btnES");
+    var btnEN = document.getElementById("btnEN");
+
+    function applyLang(lang){
+      LANG = (lang === "en") ? "en" : "es";
+
+      document.querySelectorAll("[data-es]").forEach(function(n){ n.hidden = (LANG !== "es"); });
+      document.querySelectorAll("[data-en]").forEach(function(n){ n.hidden = (LANG !== "en"); });
+
+      if (btnES) btnES.classList.toggle("active", LANG === "es");
+      if (btnEN) btnEN.classList.toggle("active", LANG === "en");
+
+      try { localStorage.setItem("poc_lang", LANG); } catch(e){}
+      document.documentElement.lang = LANG;
+    }
+
+    if (btnES) btnES.addEventListener("click", function(){ applyLang("es"); });
+    if (btnEN) btnEN.addEventListener("click", function(){ applyLang("en"); });
+
+    applyLang(LANG);
+
+    // ===== Audio Toggle (1 a la vez) =====
+    var daegalAudio = document.getElementById("audio-daegal");
+    var eloisaAudio = document.getElementById("audio-eloisa");
+    var kilianAudio = document.getElementById("audio-kilian");
+
+    function stopAll(){
+      [daegalAudio, eloisaAudio, kilianAudio].forEach(function(a){
+        if (!a) return;
+        try { a.pause(); a.currentTime = 0; } catch(e){}
+      });
+    }
+
+    function resetButtons(){
+      document.querySelectorAll(".pulse-audio-btn").forEach(function(b){
+        b.classList.remove("paused");
+        var icon = b.querySelector(".icon");
+        if (icon) icon.textContent = "▶";
+      });
+    }
+
+    function playFor(theme){
+      if (theme === "daegal" && daegalAudio) daegalAudio.play().catch(function(){});
+      if (theme === "eloisa" && eloisaAudio) eloisaAudio.play().catch(function(){});
+      if (theme === "kilian" && kilianAudio) kilianAudio.play().catch(function(){});
+    }
+
+    [daegalAudio, eloisaAudio, kilianAudio].forEach(function(a){
+      if (!a) return;
+      a.addEventListener("ended", function(){ resetButtons(); });
+    });
+
+    document.querySelectorAll(".pulse-audio-btn").forEach(function(b){
+      b.addEventListener("click", function(){
+        var theme = b.getAttribute("data-theme");
+        var isActive = b.classList.contains("paused");
+
+        if (isActive) {
+          stopAll();
+          resetButtons();
+          return;
+        }
+
+        stopAll();
+        resetButtons();
+        playFor(theme);
+
+        b.classList.add("paused");
+        var icon = b.querySelector(".icon");
+        if (icon) icon.textContent = "⏸";
+      });
+    });
+
+  });
+  </script>
+</body>
+</html>

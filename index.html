@@ -1,0 +1,937 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#05070a" />
+  <meta name="format-detection" content="telephone=no" />
+
+  <title>Pulso del Núcleo · Parte I: Núcleo Eterno</title>
+  <meta name="description" content="El Núcleo ha despertado. Durante años fue silencio. Ahora es invocación." />
+  <link rel="canonical" href="https://soulware.live/" />
+
+  <!-- Favicons -->
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Pulso del Núcleo" />
+  <meta property="og:title" content="Pulso del Núcleo · Núcleo Eterno" />
+  <meta property="og:description" content="El Núcleo ha despertado. Durante años fue silencio. Ahora es invocación." />
+  <meta property="og:url" content="https://soulware.live/" />
+  <meta property="og:image" content="https://soulware.live/og/og-image.jpg" />
+  <meta property="og:image:secure_url" content="https://soulware.live/og/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Pulso del Núcleo · Núcleo Eterno" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Pulso del Núcleo · Núcleo Eterno" />
+  <meta name="twitter:description" content="El Núcleo ha despertado. Durante años fue silencio. Ahora es invocación." />
+  <meta name="twitter:image" content="https://soulware.live/og/og-image.jpg" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root{
+      --bg0:#05070a;
+      --bg1:#070b12;
+
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.72);
+
+      --cyan: rgba(34,211,238,.85);
+      --radius: 20px;
+
+      --scrollDuration: 3600ms;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: "Cinzel", ui-serif, Georgia, serif;
+      background: var(--bg0);
+      color: var(--text);
+      overflow-x:hidden;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    .bg{
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(1100px 800px at 50% 28%, rgba(80,120,255,.12), transparent 62%),
+        radial-gradient(900px 600px at 50% 92%, rgba(0,0,0,.55), rgba(0,0,0,.88)),
+        linear-gradient(180deg, var(--bg1), var(--bg0));
+    }
+
+    /* ===== Header (CANÓNICO /universo) ===== */
+    header{
+      position: sticky;
+      top:0;
+      z-index: 5;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      background: rgba(0,0,0,.35);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      overflow-x: clip; /* FIX móvil ancho */
+    }
+
+    .nav{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      text-align: left;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      min-width: 140px;
+      flex: 0 0 auto; /* FIX: no empujar a links */
+    }
+    .brand img{
+      height: 28px;
+      width:auto;
+      display:block;
+      opacity:.92;
+    }
+    .brand span{
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      font-weight: 700;
+      font-size: 11px;
+      color: rgba(255,255,255,.86);
+      white-space: nowrap;
+    }
+
+    /* Links visibles también en móvil (sin hamburguesa) */
+    .links{
+      display:flex;               /* ✅ CAMBIO CLAVE: antes estaba display:none */
+      gap:18px;
+      align-items:center;
+      justify-content:center;
+      flex: 1 1 auto;
+      min-width: 0;
+
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 2px 0;
+    }
+    .links::-webkit-scrollbar{ display:none; }
+
+    .links a{
+      color: rgba(255,255,255,.70);
+      text-decoration:none;
+      transition: color .2s ease;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .links a:hover{ color: rgba(34,211,238,.95); }
+
+    .lang{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      justify-content:flex-end;
+      min-width: 140px;
+      flex: 0 0 auto;
+    }
+    .lang button{
+      appearance:none;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(0,0,0,.25);
+      color: rgba(255,255,255,.78);
+      border-radius: 999px;
+      padding: 6px 10px;
+      cursor:pointer;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing:.10em;
+      transition: border-color .2s ease, color .2s ease, background .2s ease;
+      touch-action: manipulation;
+    }
+    .lang button.active{
+      border-color: rgba(34,211,238,.55);
+      color: rgba(255,255,255,.92);
+      background: rgba(34,211,238,.10);
+    }
+
+    /* ===== Layout ===== */
+    main{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 16px 18px 16px;
+      min-height: 100svh;
+      min-height: 100dvh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:flex-start;
+      gap: 14px;
+    }
+
+    .kicker{
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .28em;
+      font-size: 11px;
+      color: rgba(34,211,238,.72);
+      margin-top: 10px;
+      text-align:center;
+    }
+
+    h1{
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: .26em;
+      font-weight: 700;
+      font-size: clamp(20px, 3.4vw, 38px);
+      text-align:center;
+      color: rgba(255,255,255,.94);
+      text-shadow:
+        0 2px 2px rgba(0,0,0,.88),
+        0 -1px 1px rgba(255,255,255,.12),
+        0 0 18px rgba(0,0,0,.72);
+    }
+
+    .sub{
+      max-width: 720px;
+      text-align:center;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-size: 13px;
+      line-height: 1.55;
+      color: rgba(255,255,255,.72);
+      margin: 0 0 8px 0;
+    }
+
+    .ctaRow{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items:center;
+      justify-content:center;
+      margin: 10px 0 8px 0;
+    }
+
+    .cta{
+      appearance:none;
+      border: 1px solid rgba(34,211,238,.55);
+      background: rgba(34,211,238,.10);
+      color: rgba(255,255,255,.92);
+      border-radius: 999px;
+      padding: 10px 16px;
+      cursor:pointer;
+      user-select:none;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease, opacity .18s ease;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      box-shadow: 0 10px 26px rgba(0,0,0,.35);
+      touch-action: manipulation;
+    }
+    .cta:hover{
+      transform: translateY(-1px);
+      background: rgba(34,211,238,.16);
+      border-color: rgba(34,211,238,.72);
+    }
+    .cta:active{ transform: translateY(0px); }
+    .cta[disabled]{ opacity:.55; cursor: default; transform:none; }
+    .cta:focus-visible{
+      outline: 2px solid rgba(160,190,255,.55);
+      outline-offset: 2px;
+    }
+
+    .ghost{
+      appearance:none;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(0,0,0,.20);
+      color: rgba(255,255,255,.82);
+      border-radius: 999px;
+      padding: 10px 16px;
+      cursor:pointer;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      transition: border-color .18s ease, background .18s ease, transform .18s ease, color .18s ease;
+      touch-action: manipulation;
+    }
+    .ghost:hover{
+      transform: translateY(-1px);
+      border-color: rgba(34,211,238,.55);
+      color: rgba(34,211,238,.95);
+      background: rgba(0,0,0,.28);
+    }
+
+    .media{
+      position: relative;
+      width: min(920px, 96vw);
+      border-radius: 28px;
+      overflow:hidden;
+      background: #000;
+      border: 1px solid rgba(255,255,255,.10);
+      box-shadow: 0 28px 90px rgba(0,0,0,.60);
+      aspect-ratio: 16 / 9;
+    }
+
+    @media (max-width: 640px){
+      .media{ aspect-ratio: 4 / 5; }
+    }
+
+    .media::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background: radial-gradient(700px 420px at 50% 40%, rgba(34,211,238,.14), transparent 62%);
+      pointer-events:none;
+      z-index:0;
+    }
+
+    .media img{
+      position:relative;
+      z-index:1;
+      width: 100%;
+      height: auto;
+      display:block;
+      transform: scale(1.01);
+    }
+
+    .overlay{
+      position:absolute;
+      inset:0;
+      z-index:2;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      height: 100%;
+      background:
+        linear-gradient(to bottom, rgba(0,0,0,.62), rgba(0,0,0,.10) 46%, rgba(0,0,0,.66)),
+        radial-gradient(900px 520px at 50% 56%, rgba(0,0,0,.08), rgba(0,0,0,.62));
+      pointer-events: none;
+    }
+
+    .topbar, .bottombar{
+      pointer-events: none;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: rgba(0,0,0,.18);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border-top: 1px solid rgba(255,255,255,.06);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .topbar{ border-top: none; }
+    .bottombar{ border-bottom: none; }
+
+    .label{
+      font-size: 12px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.86);
+    }
+
+    .status, .hint, .count{
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-size: 12px;
+      color: rgba(255,255,255,.72);
+      white-space: nowrap;
+    }
+
+    .mask{
+      position:relative;
+      flex: 1;
+      overflow:hidden;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%);
+    }
+
+    .scroller{
+      position:absolute;
+      left:0; right:0; top:0;
+      padding: 28px 20px;
+      transform: translateY(0px);
+      transition-property: transform;
+      transition-duration: var(--scrollDuration);
+      transition-timing-function: linear;
+      will-change: transform;
+    }
+
+    .line{
+      margin: 0 0 18px 0;
+      text-align: center;
+      text-transform: none;
+      color: rgba(255,255,255,.96);
+      font-size: clamp(18px, 2.2vw, 26px);
+      line-height: 1.65;
+      letter-spacing: .6px;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 900ms ease, transform 900ms ease;
+      text-shadow:
+        0 2px 12px rgba(0,0,0,.65),
+        0 0 28px rgba(0,0,0,.55);
+    }
+    .line.show{
+      opacity: 1;
+      transform: translateY(0px);
+    }
+
+    /* ===== Footer CANÓNICO (como /universo) ===== */
+    footer.siteFooter{
+      width:100%;
+      max-width: 1100px;
+      margin: 10px auto 18px auto;
+      padding: 16px 0 0 0;
+      display:flex;
+      flex-wrap: wrap;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      color: rgba(255,255,255,.55);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-size: 12px;
+      text-align:left;
+    }
+    footer.siteFooter a{
+      color: rgba(255,255,255,.60);
+      text-decoration:none;
+      transition: color .2s ease;
+    }
+    footer.siteFooter a:hover{ color: rgba(34,211,238,.95); }
+
+    .legal{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items:center;
+      justify-content:flex-end;
+    }
+
+    /* ===== MÓVIL (CANÓNICO /universo) ===== */
+    @media (max-width: 640px){
+      .nav{ padding: 10px 12px; gap:10px; }
+      .brand{ min-width: 0; }
+      .brand span{ display:none; }
+      .links{
+        font-size: 11px;
+        letter-spacing: .12em;
+        gap: 14px;
+      }
+      .lang{ min-width: 0; gap:6px; }
+      .lang button{ padding: 6px 9px; font-size: 12px; }
+
+      main{ padding: 22px 12px 16px 12px; gap:12px; }
+      h1{ letter-spacing: .18em; }
+      .kicker{ letter-spacing: .22em; }
+
+      .ctaRow{ gap: 8px; width: 100%; }
+      .cta, .ghost{
+        width: 100%;
+        justify-content:center;
+        padding: 12px 16px;
+      }
+
+      .topbar, .bottombar{ padding: 10px 12px; }
+      .scroller{ padding: 22px 16px; }
+      .line{
+        font-size: clamp(16px, 4.6vw, 22px);
+        line-height: 1.6;
+        margin: 0 0 14px 0;
+      }
+      .hint{ display:none; }
+      .media{ border-radius: 22px; width: min(920px, 100%); }
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      .scroller{ transition-duration: 0ms; }
+      .line{ transition: none; }
+      .cta, .ghost{ transition:none; }
+    }
+
+    /* ===== COOKIE BANNER ===== */
+    .cookie-banner{
+      position: fixed;
+      inset: 0;
+      z-index: 2147483647;
+      display:flex;
+      align-items:flex-end;
+      justify-content:center;
+      background: rgba(0,0,0,.45);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      pointer-events: auto;
+    }
+
+    .cookie-box{
+      width: min(560px, 92vw);
+      margin: 16px;
+      padding: 20px 22px;
+      border-radius: 18px;
+      background: rgba(5,7,10,.92);
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: 0 30px 90px rgba(0,0,0,.75);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      pointer-events: auto;
+    }
+
+    .cookie-title{
+      margin: 0 0 8px 0;
+      font-size: 13px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.9);
+    }
+
+    .cookie-text{
+      font-size: 13px;
+      line-height: 1.55;
+      color: rgba(255,255,255,.75);
+      margin: 0 0 16px 0;
+    }
+
+    .cookie-actions{
+      display:flex;
+      gap: 10px;
+      justify-content:flex-end;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cookie-btn{
+      font-size: 12px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .cookie-links{
+      font-size: 12px;
+      text-align:right;
+      color: rgba(255,255,255,.55);
+    }
+
+    .cookie-links a{
+      color: rgba(255,255,255,.65);
+      text-decoration:none;
+    }
+
+    .cookie-links a:hover{
+      color: rgba(34,211,238,.95);
+    }
+
+    /* Blindaje clicks */
+    #cookieBanner,
+    #cookieBanner .cookie-box,
+    #cookieBanner .cookie-box *{
+      pointer-events: auto !important;
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebSite",
+    "name":"Pulso del Núcleo",
+    "url":"https://soulware.live/"
+  }
+  </script>
+</head>
+
+<body>
+  <div class="bg" aria-hidden="true"></div>
+
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <img src="/img/imglogo-soulware.png?v=2" alt="Soulware" />
+        <span>Soulware</span>
+      </div>
+
+      <!-- ✅ NAV CANÓNICO: incluye Portal -->
+      <nav class="links" aria-label="Navegación">
+        <a href="/"><span data-es>Portal</span><span data-en hidden>Portal</span></a>
+        <a href="/saga"><span data-es>Saga</span><span data-en hidden>Saga</span></a>
+        <a href="/universo"><span data-es>Universo</span><span data-en hidden>Universe</span></a>
+        <a href="/read"><span data-es>Leer</span><span data-en hidden>Read</span></a>
+      </nav>
+
+      <div class="lang" aria-label="Idioma">
+        <button id="btnES" class="active" type="button">ES</button>
+        <button id="btnEN" type="button">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="kicker">
+      <span data-es>SAGA LITERARIA</span>
+      <span data-en hidden>LITERARY SAGA</span>
+    </div>
+
+    <h1>
+      <span data-es>PULSO DEL NÚCLEO</span>
+      <span data-en hidden>PULSE OF THE CORE</span>
+    </h1>
+
+    <p class="sub">
+      <span data-es>Cuando el equilibrio se rompe, el Núcleo decide qué queda en pie.</span>
+      <span data-en hidden>When balance fractures, the Core decides what still remains standing.</span>
+    </p>
+
+    <div class="ctaRow">
+      <button id="pulseBtn" class="cta" type="button">
+        <span id="pulseIcon">▶</span>
+        <span data-es>SIENTE EL PULSO</span>
+        <span data-en hidden>FEEL THE PULSE</span>
+      </button>
+
+      <a class="ghost" href="/saga">
+        <span data-es>ENTRAR EN LA SAGA</span>
+        <span data-en hidden>ENTER THE SAGA</span>
+      </a>
+      <a class="ghost" href="/read">
+        <span data-es>LEER</span>
+        <span data-en hidden>READ</span>
+      </a>
+    </div>
+
+    <section class="media" aria-label="Emblema y sinopsis">
+      <img src="/img/pulse-core-emblem.png" alt="Emblema Pulso del Núcleo" />
+
+      <div class="overlay" aria-live="polite">
+        <div class="topbar">
+          <div class="label">
+            <span data-es>SIENTE EL PULSO</span>
+            <span data-en hidden>FEEL THE PULSE</span>
+          </div>
+          <div class="status" id="status">Listo</div>
+        </div>
+
+        <div class="mask" id="mask">
+          <div class="scroller" id="scroller"></div>
+        </div>
+
+        <div class="bottombar">
+          <div class="hint" id="hint">
+            <span data-es>Pulsa “Siente el pulso” para iniciar música + sinopsis.</span>
+            <span data-en hidden>Press “Feel the Pulse” to start music + synopsis.</span>
+          </div>
+          <div class="count" id="count">0 / 0</div>
+        </div>
+      </div>
+    </section>
+
+    <audio id="theme" preload="auto">
+      <source src="/audio/audiotheme.mp3" type="audio/mpeg">
+      <source src="/media/audiotheme.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- ✅ Footer canónico (misma estructura y copy) -->
+    <footer class="siteFooter">
+      <div>© <span id="year"></span> Soulware · Pulso del Núcleo.</div>
+      <div class="legal">
+        <a href="/aviso-legal">Aviso legal</a>
+        <a href="/privacidad">Privacidad</a>
+        <a href="/cookies">Cookies</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- COOKIE CONSENT -->
+  <div id="cookieBanner" class="cookie-banner" hidden>
+    <div class="cookie-box" role="dialog" aria-modal="true" aria-label="Consentimiento de cookies">
+      <p class="cookie-title">Cookies</p>
+
+      <p class="cookie-text">
+        Utilizamos cookies técnicas necesarias para el funcionamiento del sitio y,
+        solo con tu consentimiento, cookies analíticas para mejorar la experiencia.
+        Puedes aceptar o rechazar.
+      </p>
+
+      <div class="cookie-actions">
+        <button class="cookie-btn ghost" type="button" data-cookie="rejected">Rechazar</button>
+        <button class="cookie-btn cta" type="button" data-cookie="accepted">Aceptar</button>
+      </div>
+
+      <p class="cookie-links">
+        <a href="/cookies">Política de cookies</a> ·
+        <a href="/privacidad">Privacidad</a>
+      </p>
+    </div>
+  </div>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // ===== Año =====
+    var yearEl = document.getElementById("year");
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+    // ===== LANG =====
+    var LANG = "es";
+    try { LANG = (localStorage.getItem("poc_lang") === "en") ? "en" : "es"; } catch(e){}
+
+    var btnES = document.getElementById("btnES");
+    var btnEN = document.getElementById("btnEN");
+
+    // ===== Overlay engine DOM =====
+    var btn = document.getElementById("pulseBtn");
+    var icon = document.getElementById("pulseIcon");
+    var audio = document.getElementById("theme");
+    var statusEl = document.getElementById("status");
+    var countEl = document.getElementById("count");
+    var scroller = document.getElementById("scroller");
+    var mask = document.getElementById("mask");
+
+    if (!btn || !statusEl || !countEl || !scroller || !mask || !icon || !audio) {
+      console.error("[PULSE] DOM incompleto");
+      return;
+    }
+
+    // ===== FRASES =====
+    var PHRASES_ES = [
+      "",
+      "El Núcleo ha Despertado.",
+      "",
+      "",
+      "",
+      "",
+      "Durante años fue un nombre prohibido...",
+      "",
+      "Un rumor engullido.",
+      "",
+      "",
+      "Ahora es Invocación.",
+      "",
+      "",
+      "",
+      "",
+      "En un mundo forjado",
+      "",
+      "",
+      "por la guerra y la traición,",
+      "",
+      "",
+      "cada decisión tiene un Precio",
+      "",
+      "y cada verdad exige un Sacrificio.",
+      "",
+      "",
+      "",
+      "No todos están destinados a portar el Poder",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "Pero nadie escapa a su Sentencia."
+    ];
+
+    var PHRASES_EN = [
+      "",
+      "The Core has Awakened.",
+      "",
+      "",
+      "",
+      "",
+      "For years it was a forbidden name...",
+      "",
+      "A devoured rumour.",
+      "",
+      "",
+      "Now, it is Invocation.",
+      "",
+      "",
+      "",
+      "",
+      "In a world forged",
+      "",
+      "",
+      "by war and betrayal,",
+      "",
+      "",
+      "every decision has a Price",
+      "",
+      "and every truth demands a Sacrifice.",
+      "",
+      "",
+      "",
+      "Not all are destined to bear Power",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "But no one escapes its Sentence."
+    ];
+
+    var STEP_MS = 1500;
+    var started = false;
+    var idx = 0;
+    var timer = null;
+
+    function getPhrases(){ return (LANG === "en") ? PHRASES_EN : PHRASES_ES; }
+    function setStatus(text){ statusEl.textContent = text; }
+    function setCount(a,b){ countEl.textContent = a + " / " + b; }
+
+    function addLine(text){
+      var p = document.createElement("p");
+      p.className = "line";
+      p.textContent = text;
+      scroller.appendChild(p);
+
+      requestAnimationFrame(function(){ p.classList.add("show"); });
+
+      var overflow = scroller.scrollHeight - mask.clientHeight;
+      scroller.style.transform = "translateY(" + (overflow > 0 ? -overflow : 0) + "px)";
+    }
+
+    function playAudio(){
+      audio.volume = 0.75;
+      audio.play().catch(function(){});
+    }
+
+    function pauseAudio(){
+      audio.pause();
+    }
+
+    function resetOverlay(fromLangChange){
+      started = false;
+      idx = 0;
+      if (timer) { clearInterval(timer); timer = null; }
+      scroller.innerHTML = "";
+
+      var phrases = getPhrases();
+      setCount(0, phrases.length);
+      setStatus(LANG === "en" ? "Ready" : "Listo");
+
+      icon.textContent = "▶";
+      if (!fromLangChange) pauseAudio();
+    }
+
+    function applyLang(lang){
+      LANG = (lang === "en") ? "en" : "es";
+
+      document.querySelectorAll("[data-es]").forEach(function(n){ n.hidden = (LANG !== "es"); });
+      document.querySelectorAll("[data-en]").forEach(function(n){ n.hidden = (LANG !== "en"); });
+
+      if (btnES) btnES.classList.toggle("active", LANG === "es");
+      if (btnEN) btnEN.classList.toggle("active", LANG === "en");
+
+      try { localStorage.setItem("poc_lang", LANG); } catch(e){}
+
+      resetOverlay(true);
+    }
+
+    function startOrToggle(){
+      if (started) {
+        if (audio.paused) { playAudio(); icon.textContent = "⏸"; }
+        else { pauseAudio(); icon.textContent = "▶"; }
+        return;
+      }
+
+      started = true;
+      var phrases = getPhrases();
+
+      setStatus(LANG === "en" ? "Running" : "En curso");
+      icon.textContent = "⏸";
+      playAudio();
+
+      addLine(phrases[idx++]);
+      setCount(idx, phrases.length);
+
+      timer = setInterval(function(){
+        if (idx >= phrases.length) {
+          clearInterval(timer);
+          timer = null;
+          setStatus(LANG === "en" ? "Complete" : "Completo");
+          icon.textContent = "▶";
+          return;
+        }
+        addLine(phrases[idx++]);
+        setCount(idx, phrases.length);
+      }, STEP_MS);
+    }
+
+    // ===== Eventos =====
+    if (btnES) btnES.addEventListener("click", function(){ applyLang("es"); });
+    if (btnEN) btnEN.addEventListener("click", function(){ applyLang("en"); });
+
+    btn.addEventListener("click", function(e){
+      e.preventDefault();
+      startOrToggle();
+    });
+
+    // ===== Cookies (ÚNICO SISTEMA) =====
+    var cookieBanner = document.getElementById("cookieBanner");
+
+    function saveCookieChoice(v){ try { localStorage.setItem("poc_cookies", v); } catch(e){} }
+    function getCookieChoice(){ try { return localStorage.getItem("poc_cookies"); } catch(e){ return null; } }
+
+    function showCookies(){
+      if (!cookieBanner) return;
+      cookieBanner.hidden = false;
+      cookieBanner.style.display = "flex";
+    }
+    function hideCookies(){
+      if (!cookieBanner) return;
+      cookieBanner.hidden = true;
+      cookieBanner.style.display = "none";
+    }
+
+    var c = getCookieChoice();
+    if (c !== "accepted" && c !== "rejected") showCookies();
+    else hideCookies();
+
+    document.addEventListener("click", function(e){
+      var b = e.target.closest("[data-cookie]");
+      if (!b) return;
+      e.preventDefault();
+      e.stopPropagation();
+      saveCookieChoice(b.getAttribute("data-cookie"));
+      hideCookies();
+    }, true);
+
+    // ===== Init =====
+    applyLang(LANG);
+  });
+  </script>
+</body>
+</html>

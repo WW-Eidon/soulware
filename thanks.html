@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SQMGDVY4JM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-SQMGDVY4JM');
+</script>
+  <meta charset="UTF-8" />
+  <title>Gracias – Thanks | Soulware</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Confirmación de envío de mensaje a Soulware." />
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fuente -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    .title-saga {
+      font-family: 'Cinzel', ui-serif, Georgia, 'Times New Roman', serif;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.7s ease-out forwards;
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-black text-slate-100 antialiased">
+
+  <!-- Fondo piedra -->
+  <div
+    class="pointer-events-none fixed inset-0 -z-10 bg-black"
+    style="
+      background-image:
+        radial-gradient(circle at top, rgba(0,0,0,0.35), rgba(0,0,0,0.95)),
+        url('img/bg-stone.webp');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-blend-mode: multiply;
+    ">
+  </div>
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- NAVBAR -->
+    <header class="border-b border-slate-800/60 bg-slate-950/70 backdrop-blur">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+
+        <!-- Logo -->
+        <div class="flex items-center gap-3">
+          <img src="img/imglogo-soulware.png?v=2"
+               alt="Logo editorial Soulware"
+               class="h-8 w-auto">
+          <span class="font-semibold tracking-wide uppercase text-[11px] text-slate-100">
+            Soulware
+          </span>
+        </div>
+
+        <!-- Links -->
+        <nav class="hidden md:flex items-center gap-6 text-xs font-medium uppercase tracking-[0.18em]">
+          <a href="index.html" class="text-slate-300 hover:text-cyan-300 transition">
+            <span data-lang="es">Portal</span>
+            <span data-lang="en" style="display:none;">Portal</span>
+          </a>
+          <a href="saga.html" class="text-slate-300 hover:text-cyan-300 transition">
+            <span data-lang="es">Saga</span>
+            <span data-lang="en" style="display:none;">Saga</span>
+          </a>
+          <a href="universo.html" class="text-slate-300 hover:text-cyan-300 transition">
+            <span data-lang="es">Universo</span>
+            <span data-lang="en" style="display:none;">Universe</span>
+          </a>
+          <a href="contact.html" class="text-slate-300 hover:text-cyan-300 transition">
+            <span data-lang="es">Contacto</span>
+            <span data-lang="en" style="display:none;">Contact</span>
+          </a>
+        </nav>
+
+        <!-- Selector idioma -->
+        <div class="flex items-center gap-2 text-xs font-semibold tracking-[0.18em] uppercase">
+          <button id="btn-es"
+                  class="px-2 py-1 rounded-full border border-cyan-400/70 text-cyan-100 bg-cyan-500/10">
+            ES
+          </button>
+          <button id="btn-en"
+                  class="px-2 py-1 rounded-full border border-slate-600 text-slate-300 hover:border-cyan-400 hover:text-cyan-200 transition">
+            EN
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="flex-1">
+      <section class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-20 lg:py-24 fade-in text-center space-y-8">
+        <h1 class="title-saga text-3xl sm:text-4xl text-cyan-300/80">
+          <span data-lang="es">GRACIAS</span>
+          <span data-lang="en" style="display:none;">THANK YOU</span>
+        </h1>
+
+        <p class="text-[13px] sm:text-sm text-slate-300/90 max-w-xl mx-auto leading-relaxed">
+          <span data-lang="es">
+            Hemos recibido tu mensaje correctamente.  
+            El equipo de Soulware lo revisará y te responderá en la medida de lo posible.
+          </span>
+          <span data-lang="en" style="display:none;">
+            Your message has been received successfully.  
+            The Soulware team will review it and get back to you whenever possible.
+          </span>
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-3 justify-center mt-6">
+          <a href="index.html"
+             class="px-6 py-2.5 rounded-full border border-cyan-500 text-[11px] uppercase tracking-[0.22em] text-cyan-100 bg-cyan-500/10 hover:bg-cyan-500/20 hover:border-cyan-300 transition-colors">
+            <span data-lang="es">Volver al portal</span>
+            <span data-lang="en" style="display:none;">Back to portal</span>
+          </a>
+
+          <a href="contact.html"
+             class="px-6 py-2.5 rounded-full border border-slate-700 text-[11px] uppercase tracking-[0.22em] text-slate-200 bg-slate-900/70 hover:border-cyan-400 hover:text-cyan-200 transition-colors">
+            <span data-lang="es">Enviar otro mensaje</span>
+            <span data-lang="en" style="display:none;">Send another message</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-800/70 bg-slate-950/90">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 text-center text-[11px] text-slate-500">
+        © <span id="year"></span> Soulware · Awaken the Pulse of Creation.
+      </div>
+    </footer>
+  </div>
+
+  <!-- Script idioma -->
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const btnEs = document.getElementById("btn-es");
+    const btnEn = document.getElementById("btn-en");
+
+    function setLang(l) {
+      const esNodes = document.querySelectorAll('[data-lang="es"]');
+      const enNodes = document.querySelectorAll('[data-lang="en"]');
+
+      if (l === "es") {
+        esNodes.forEach(el => el.style.display = "");
+        enNodes.forEach(el => el.style.display = "none");
+
+        btnEs.classList.add("border-cyan-400","text-cyan-100","bg-cyan-500/10");
+        btnEs.classList.remove("border-slate-600","text-slate-300");
+        btnEn.classList.remove("border-cyan-400","text-cyan-100","bg-cyan-500/10");
+        btnEn.classList.add("border-slate-600","text-slate-300");
+
+        try { localStorage.setItem("soulware_lang", "es"); } catch(e){}
+      } else {
+        esNodes.forEach(el => el.style.display = "none");
+        enNodes.forEach(el => el.style.display = "");
+
+        btnEn.classList.add("border-cyan-400","text-cyan-100","bg-cyan-500/10");
+        btnEn.classList.remove("border-slate-600","text-slate-300");
+        btnEs.classList.remove("border-cyan-400","text-cyan-100","bg-cyan-500/10");
+        btnEs.classList.add("border-slate-600","text-slate-300");
+
+        try { localStorage.setItem("soulware_lang", "en"); } catch(e){}
+      }
+    }
+
+    window.addEventListener("load", () => {
+      try {
+        const saved = localStorage.getItem("soulware_lang");
+        if (saved === "en") setLang("en");
+        else setLang("es");
+      } catch(e) {
+        setLang("es");
+      }
+    });
+
+    btnEs.addEventListener("click", () => setLang("es"));
+    btnEn.addEventListener("click", () => setLang("en"));
+  </script>
+</body>
+</html>

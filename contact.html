@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+  <meta charset="UTF-8" />
+  <title>Contacto – Contact | Soulware</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Formulario de contacto profesional para colaboraciones, información o derechos editoriales en el universo Soulware." />
+  <link rel="canonical" href="https://soulware.live/contact">
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fuente -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    .title-saga {
+      font-family: 'Cinzel', ui-serif, Georgia, 'Times New Roman', serif;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+    }
+
+    /* Pulso en el borde del formulario */
+    .form-shell {
+      animation: borderPulse 5s ease-out infinite;
+    }
+
+    @keyframes borderPulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.10);
+        border-color: rgba(148, 163, 184, 0.8);
+      }
+      40% {
+        box-shadow: 0 0 32px 4px rgba(56, 189, 248, 0.35);
+        border-color: rgba(56, 189, 248, 0.95);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.0);
+        border-color: rgba(148, 163, 184, 0.8);
+      }
+    }
+
+    /* Estado “enviando” */
+    .form-submitting {
+      opacity: 0.75;
+      transform: scale(0.99);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    /* Validación: campos con error */
+    .input-error {
+      border-color: rgba(248, 113, 113, 0.95) !important;
+      box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.55);
+    }
+
+    /* Pequeño shake cuando hay errores */
+    .shake {
+      animation: shake 0.25s linear;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-4px); }
+      40% { transform: translateX(4px); }
+      60% { transform: translateX(-3px); }
+      80% { transform: translateX(3px); }
+    }
+  </style>
+</head>
+
+<body class="bg-black text-slate-100 antialiased">
+
+  <!-- Fondo piedra -->
+  <div
+    class="pointer-events-none fixed inset-0 -z-10 bg-black"
+    style="
+      background-image:
+        radial-gradient(circle at top, rgba(0,0,0,0.35), rgba(0,0,0,0.95)),
+        url('img/bg-stone.webp');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-blend-mode: multiply;
+    ">
+  </div>
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- NAVBAR -->
+    <header class="border-b border-slate-800/60 bg-slate-950/70 backdrop-blur">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        
+        <!-- Logo + selector idioma en móvil/escritorio -->
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <img src="img/imglogo-soulware.png?v=2"
+                 alt="Logo editorial Soulware"
+                 class="h-8 w-auto">
+            <span class="font-semibold tracking-wide uppercase text-[11px] text-slate-100">
+              Soulware
+            </span>
+          </div>
+
+          <!-- Selector idioma -->
+          <div class="flex items-center gap-2 text-xs font-semibold tracking-[0.18em] uppercase">
+            <button id="btn-es"
+                    class="px-2 py-1 rounded-full border border-cyan-400/70 text-cyan-100 bg-cyan-500/10">
+              ES
+            </button>
+            <button id="btn-en"
+                    class="px-2 py-1 rounded-full border border-slate-600 text-slate-300 hover:border-cyan-400 hover:text-cyan-200 transition">
+              EN
+            </button>
+          </div>
+        </div>
+
+        <!-- Links (solo escritorio) -->
+        <nav class="hidden md:flex items-center gap-6 text-xs font-medium uppercase tracking-[0.18em]">
+          <a href="index.html" class="text-slate-300 hover:text-cyan-300 transition">
+            <span data-lang="es">Portal</span>
+            <span data-lang="en" style="display:none;">Portal</span>
+          </a>
+          <a href="saga.html" class="text-slate-300 hover:text-cyan-300 transition">
+            <span data-lang="es">Saga</span>
+            <span data-lang="en" style="display:none;">Saga</span>
+          </a>
+          <a href="universo.html" class="text-slate-300 hover:text-cyan-300 transition">
+            <span data-lang="es">Universo</span>
+            <span data-lang="en" style="display:none;">Universe</span>
+          </a>
+          <a href="contact.html" class="text-cyan-300">
+            <span data-lang="es">Contacto</span>
+            <span data-lang="en" style="display:none;">Contact</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="flex-1">
+      <section class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+        <div class="text-center mb-10 space-y-4">
+          <p class="text-xs font-semibold tracking-[0.3em] text-cyan-300/80 uppercase">
+            <span data-lang="es">Contacto profesional</span>
+            <span data-lang="en" style="display:none;">Professional contact</span>
+          </p>
+          <h1 class="title-saga text-2xl sm:text-3xl text-slate-100">
+            <span data-lang="es">Soulware – Pulso del Núcleo</span>
+            <span data-lang="en" style="display:none;">Soulware – Pulse of the Core</span>
+          </h1>
+          <p class="text-[13px] sm:text-sm text-slate-300/90 max-w-2xl mx-auto leading-relaxed">
+            <span data-lang="es">
+              Este formulario está destinado a propuestas de colaboración profesional, interés en conocer más
+              sobre el universo Soulware y consultas relacionadas con la adquisición de derechos de publicación,
+              adaptación o distribución.
+            </span>
+            <span data-lang="en" style="display:none;">
+              This form is intended for professional collaboration proposals, interest in learning more about
+              the Soulware universe, and inquiries regarding the acquisition of publishing, adaptation or
+              distribution rights.
+            </span>
+          </p>
+        </div>
+
+        <!-- FORMULARIO -->
+        <div id="form-shell" class="form-shell bg-slate-950/80 border border-slate-800/80 rounded-xl shadow-[0_0_40px_rgba(0,0,0,0.85)]">
+          <form
+            id="contact-form"
+            name="soulware-contact"
+            method="POST"
+            data-netlify="true"
+            data-netlify-honeypot="bot-field"
+            action="/thanks"
+            novalidate
+            class="p-6 sm:p-8 space-y-5"
+          >
+            <!-- Obligatorio para Netlify -->
+            <input type="hidden" name="form-name" value="soulware-contact" />
+
+            <!-- Honeypot antispam -->
+            <p class="hidden">
+              <label>Don’t fill this out: <input name="bot-field" /></label>
+            </p>
+
+            <div>
+              <label class="block text-[11px] tracking-[0.22em] uppercase text-slate-300 mb-1">
+                <span data-lang="es">Nombre completo</span>
+                <span data-lang="en" style="display:none;">Full name</span>
+              </label>
+              <input
+                type="text"
+                name="name"
+                required
+                class="w-full px-3 py-2 text-sm bg-slate-900/80 border border-slate-700/80 rounded-md text-slate-100 focus:outline-none focus:border-cyan-400"
+              />
+            </div>
+
+            <div>
+              <label class="block text-[11px] tracking-[0.22em] uppercase text-slate-300 mb-1">
+                Email
+              </label>
+              <input
+                type="email"
+                name="email"
+                required
+                class="w-full px-3 py-2 text-sm bg-slate-900/80 border border-slate-700/80 rounded-md text-slate-100 focus:outline-none focus:border-cyan-400"
+              />
+            </div>
+
+            <div>
+              <label class="block text-[11px] tracking-[0.22em] uppercase text-slate-300 mb-1">
+                <span data-lang="es">Asunto</span>
+                <span data-lang="en" style="display:none;">Subject</span>
+              </label>
+              <input
+                type="text"
+                name="subject"
+                required
+                class="w-full px-3 py-2 text-sm bg-slate-900/80 border border-slate-700/80 rounded-md text-slate-100 focus:outline-none focus:border-cyan-400"
+              />
+            </div>
+
+            <div>
+              <label class="block text-[11px] tracking-[0.22em] uppercase text-slate-300 mb-1">
+                <span data-lang="es">Mensaje</span>
+                <span data-lang="en" style="display:none;">Message</span>
+              </label>
+              <textarea
+                name="message"
+                rows="6"
+                required
+                class="w-full px-3 py-2 text-sm bg-slate-900/80 border border-slate-700/80 rounded-md text-slate-100 focus:outline-none focus:border-cyan-400 resize-y"
+              ></textarea>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between pt-2">
+              <!-- Botón principal -->
+              <button
+                id="submit-btn"
+                type="submit"
+                class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full border border-cyan-500 text-[11px] uppercase tracking-[0.22em] text-cyan-100 bg-cyan-500/10 hover:bg-cyan-500/20 hover:border-cyan-300 transition-colors"
+              >
+                <span data-lang="es">Enviar mensaje</span>
+                <span data-lang="en" style="display:none;">Send message</span>
+              </button>
+
+              <!-- Botón volver -->
+              <button
+                type="button"
+                onclick="window.history.back()"
+                class="text-[11px] uppercase tracking-[0.22em] text-slate-400 hover:text-cyan-200 transition-colors"
+              >
+                <span data-lang="es">Volver</span>
+                <span data-lang="en" style="display:none;">Back</span>
+              </button>
+            </div>
+
+            <p class="text-[10px] text-slate-500 mt-2 leading-relaxed">
+              <span data-lang="es">
+                Al enviar este formulario confirmas que tu mensaje tiene un propósito legítimo y profesional.
+                Los datos se utilizarán exclusivamente para analizar tu solicitud y responderla en la medida de lo posible.
+              </span>
+              <span data-lang="en" style="display:none;">
+                By submitting this form you confirm that your message has a legitimate and professional purpose.
+                The data you provide will be used solely to review your inquiry and respond whenever possible.
+              </span>
+            </p>
+          </form>
+        </div>
+
+        <!-- Correo directo -->
+        <div class="mt-6 text-center text-[11px] text-slate-400">
+          <span data-lang="es">También puedes escribir directamente a:</span>
+          <span data-lang="en" style="display:none;">You can also write directly to:</span>
+          <a href="mailto:ww@soulware.live" class="text-cyan-300 hover:text-cyan-200">
+            ww@soulware.live
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-800/70 bg-slate-950/90">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 text-center text-[11px] text-slate-500">
+        © <span id="year"></span> Soulware · Awaken the Pulse of Creation.
+      </div>
+    </footer>
+  </div>
+
+  <!-- Script idioma + validación + animaciones -->
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const btnEs = document.getElementById("btn-es");
+    const btnEn = document.getElementById("btn-en");
+
+    function setLang(l) {
+      const esNodes = document.querySelectorAll('[data-lang="es"]');
+      const enNodes = document.querySelectorAll('[data-lang="en"]');
+
+      if (l === "es") {
+        esNodes.forEach(el => el.style.display = "");
+        enNodes.forEach(el => el.style.display = "none");
+
+        btnEs.classList.add("border-cyan-400","text-cyan-100","bg-cyan-500/10");
+        btnEs.classList.remove("border-slate-600","text-slate-300");
+        btnEn.classList.remove("border-cyan-400","text-cyan-100","bg-cyan-500/10");
+        btnEn.classList.add("border-slate-600","text-slate-300");
+
+        try { localStorage.setItem("soulware_lang", "es"); } catch(e){}
+      } else {
+        esNodes.forEach(el => el.style.display = "none");
+        enNodes.forEach(el => el.style.display = "");
+
+        btnEn.classList.add("border-cyan-400","text-cyan-100","bg-cyan-500/10");
+        btnEn.classList.remove("border-slate-600","text-slate-300");
+        btnEs.classList.remove("border-cyan-400","text-cyan-100","bg-cyan-500/10");
+        btnEs.classList.add("border-slate-600","text-slate-300");
+
+        try { localStorage.setItem("soulware_lang", "en"); } catch(e){}
+      }
+    }
+
+    // Cargar idioma recordado
+    window.addEventListener("load", () => {
+      try {
+        const saved = localStorage.getItem("soulware_lang");
+        if (saved === "en") setLang("en");
+        else setLang("es");
+      } catch(e) {
+        setLang("es");
+      }
+    });
+
+    btnEs.addEventListener("click", () => setLang("es"));
+    btnEn.addEventListener("click", () => setLang("en"));
+
+    /* Validación + animación de envío */
+    const form = document.getElementById("contact-form");
+    const formShell = document.getElementById("form-shell");
+    const submitBtn = document.getElementById("submit-btn");
+
+    form.addEventListener("submit", (e) => {
+      const fields = form.querySelectorAll("input[required], textarea[required]");
+      let firstInvalid = null;
+
+      fields.forEach(field => {
+        if (!field.checkValidity()) {
+          field.classList.add("input-error");
+          if (!firstInvalid) firstInvalid = field;
+        } else {
+          field.classList.remove("input-error");
+        }
+      });
+
+      if (firstInvalid) {
+        e.preventDefault();
+        formShell.classList.add("shake");
+        setTimeout(() => formShell.classList.remove("shake"), 260);
+        firstInvalid.focus();
+        firstInvalid.reportValidity();
+        return;
+      }
+
+      // Si todo es válido, activar animación "enviando"
+      formShell.classList.add("form-submitting");
+      submitBtn.disabled = true;
+    });
+
+    // Quitar error al escribir
+    form.querySelectorAll("input[required], textarea[required]").forEach(field => {
+      field.addEventListener("input", () => {
+        if (field.classList.contains("input-error") && field.checkValidity()) {
+          field.classList.remove("input-error");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Use · Soulware</title>
+  <link rel="canonical" href="https://soulware.live/terms" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    body{margin:0;background:#05060A;color:#F5F5F5;font-family:'Cinzel',serif;}
+    .wrap{max-width:960px;margin:0 auto;padding:2rem 1rem 4rem;}
+    h1{letter-spacing:0.12em;text-transform:uppercase;}
+    h2{margin-top:1.8rem;letter-spacing:0.08em;}
+    p,li{line-height:1.75;opacity:0.95;}
+    a{color:#7CC7FF;}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>Terms of Use</h1>
+
+    <p>
+      By accessing this website (soulware.live), you agree to these terms of use.
+    </p>
+
+    <h2>Intellectual property</h2>
+    <p>
+      All content (texts, images, design, code, music and narrative elements) is protected by intellectual property laws.
+      No reproduction, distribution or reuse is permitted without prior authorization.
+    </p>
+
+    <h2>External links</h2>
+    <p>
+      The website may link to third-party sites (e.g., Amazon). Soulware is not responsible for their content or policies.
+    </p>
+
+    <h2>Disclaimer</h2>
+    <p>
+      The website is provided “as is” and may be updated or modified at any time.
+    </p>
+
+    <p style="margin-top:2rem;opacity:0.75;">
+      Last updated: <span id="d"></span>
+    </p>
+  </main>
+
+  <script>
+    document.getElementById("d").textContent = new Date().toISOString().slice(0,10);
+  </script>
+</body>
+</html>
